@@ -1,1 +1,183 @@
+# Module 7 - Analyzing Data with Python
 
+## NUMPY
+
+### Q.1 Convert a 1D array to a 2D array with 2 rows
+
+```python
+import numpy as np
+arr = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+arr_2d = arr.reshape(2, -1)
+print(arr_2d)
+```
+
+### Q.2 Get the common items between a and b
+
+```python
+import numpy as np
+a = np.array([1, 2, 3, 2, 3, 4, 3, 4, 5, 6])
+b = np.array([7, 2, 10, 2, 7, 4, 9, 4, 9, 8])
+print(np.intersect1d(a, b))
+```
+
+### Q.3 Get all items between 5 and 10 from a
+
+```python
+import numpy as np
+a = np.array([2, 6, 1, 9, 10, 3, 27])
+print((a[(a >= 5) & (a <= 10)],))
+```
+
+### Q.4 Limit the number of items printed in python NumPy array a to a maximum of 6 elements.
+
+```python
+import numpy as np
+np.set_printoptions(threshold=6)
+a = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14])
+print(a)
+```
+
+## PANDAS
+
+### 1. Compute the minimum, 25th percentile, median, 75th, and maximum of ser.
+
+```python
+import pandas as pd
+import numpy as np
+ser = pd.Series(np.random.normal(10, 5, 25))
+print(ser.min(), np.percentile(ser, 25), ser.median(), np.percentile(ser, 75), ser.max())
+```
+
+### 2. Creating A Pandas Data Frame and Using Sample Data Sets
+
+```python
+import pandas as pd
+data = {'Name': ['Alice', 'Bob'], 'Age': [25, 30]}
+df = pd.DataFrame(data)
+print(df)
+```
+
+### 3. Using NumPy, create a Pandas Data Frame with five rows and three columns.
+
+```python
+import pandas as pd
+import numpy as np
+df = pd.DataFrame(np.random.rand(5, 3), columns=['A', 'B', 'C'])
+print(df)
+```
+
+### 4. For a Pandas Data Frame created from a NumPy array, what is the default behavior for the labels for the columns? For the rows?
+
+**Answer:**
+By default, both row labels (index) and column labels are integers starting from 0 (i.e., 0, 1, 2, ...).
+
+### 5. take csv file contains at least 10,000 rows and 12 columns which numerical and text values according to that continue following steps.
+
+```python
+import pandas as pd
+df = pd.read_csv('data.csv')
+```
+
+### 6. Write the code to show the number of rows and columns in data frame.
+
+```python
+print(df.shape)
+```
+
+### 7. How might you show the first few rows of data frame?
+
+```python
+print(df.head())
+```
+
+### 8. If you select a single column from the diamonds Data Frame, what will be the type of the return value?
+
+**Answer:**
+The return value will be a Pandas Series (`pandas.core.series.Series`).
+
+### 9. Create a line plot using the x and y values provided below. Label the y-axis as “Y” and label the x-axis as “X”.
+
+```python
+import matplotlib.pyplot as plt
+x = [3, 4, 5, 6]
+y = [1.5, 2, 2.5, 3]
+plt.plot(x, y)
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.show()
+```
+
+### 10. Create an array of numbers between 0 and 6 with increments of 0.3 and name its “x”. Then on the same plot, plot x, x², x³, and x⁴. For consistency, use the following style lines respectively, “ro”, “bs”, “g”, and “:”. Lastly, make sure that the x-axis covers 0 to 6, while the y-axis spans from 0 to 125.
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+x = np.arange(0, 6, 0.3)
+plt.plot(x, x, 'ro')
+plt.plot(x, x**2, 'bs')
+plt.plot(x, x**3, 'g')
+plt.plot(x, x**4, ':')
+plt.xlim(0, 6)
+plt.ylim(0, 125)
+plt.show()
+```
+
+### 11. Heights and initials of a group of individuals are provided below. Create a bar plot titled “Height Comparison” to compare the heights among this group.
+
+```python
+import matplotlib.pyplot as plt
+height = [179, 155, 191, 152, 188, 177]
+names = ['QA', 'WB', 'EC', 'RD', 'TE', 'YF']
+plt.bar(names, height)
+plt.title("Height Comparison")
+plt.show()
+```
+
+### 12. Plot a histogram of x, where x consists of 100,000 randomly-selected points with a normal distribution (hint: you can use numpy.random.randn() to generate the random points). The histogram should have 10 bins. Look at how the histogram changes when we try 20 and 50 bins.
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+x = np.random.randn(100000)
+plt.figure(figsize=(15, 5))
+plt.subplot(1, 3, 1)
+plt.hist(x, bins=10)
+plt.title('10 Bins')
+plt.subplot(1, 3, 2)
+plt.hist(x, bins=20)
+plt.title('20 Bins')
+plt.subplot(1, 3, 3)
+plt.hist(x, bins=50)
+plt.title('50 Bins')
+plt.show()
+```
+
+### 13. What are the features of TensorFlow?
+
+**Answer:**
+- Open-source machine learning framework.
+- Flexible architecture capable of running on CPUs, GPUs, and TPUs.
+- Graph-based computation for efficient execution.
+- Supports Eager Execution for easier debugging.
+- Built-in integration with Keras API.
+- Cross-platform support (desktop, mobile, web).
+- Includes TensorBoard for visualizations.
+- Automatic differentiation.
+
+### 14. List a few limitations of TensorFlow.
+
+**Answer:**
+- Steep learning curve, especially for beginners.
+- Frequent updates can introduce breaking changes.
+- Execution speed can be slower compared to some alternatives during prototyping.
+- Heavy and complex to install and deploy for simple tasks.
+- Debugging can sometimes be difficult compared to standard Python.
+
+### 15. What do you know about supervised and unsupervised machine learning?
+
+**Answer:**
+**Supervised Learning:**
+The model is trained using labeled data where inputs have a known output. The goal is to learn a mapping to predict outcomes for unseen data. Examples include classification (spam detection) and regression (price prediction). Common algorithms: Linear Regression, Decision Trees, Support Vector Machines.
+
+**Unsupervised Learning:**
+The model is trained using unlabeled data without explicit outputs. The goal is to discover hidden patterns or groupings in the data. Examples include clustering (customer segmentation) and dimensionality reduction. Common algorithms: K-Means Clustering, Principal Component Analysis (PCA).
